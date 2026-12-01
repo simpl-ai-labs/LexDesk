@@ -1,0 +1,295 @@
+{
+  "version": 3,
+  "themes": [
+    {
+      "id": "meadow",
+      "tab": "default",
+      "adaptive": true,
+      "name": "Луг",
+      "desc": "Акварельный луг на шейдере WebGL2: значки прячутся в объёмных белых облаках, отбрасывающих густые зелёные тени",
+      "page": "meadow.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/meadow.webp) center / cover no-repeat, linear-gradient(160deg, #c3d684 0%, #a2c06a 100%)",
+      "groups": [
+        { "name": "Вокруг значков", "params": [
+          { "key": "sigma", "label": "Размер облаков", "hint": "Насколько широко облака расходятся вокруг значков", "min": 40, "max": 200, "step": 1, "default": 72, "unit": "px" }
+        ]},
+        { "name": "Облака", "params": [
+          { "key": "cover", "label": "Облака над лугом", "hint": "Сколько облаков плывёт над открытым лугом", "min": 0, "max": 1, "step": 0.01, "default": 0.3, "format": "percent" },
+          { "key": "flow", "label": "Скорость движения", "hint": "Как быстро плывут облака и меняются их очертания", "min": 0, "max": 3, "step": 0.05, "default": 1, "format": "times" }
+        ]},
+        { "name": "Персонажи", "params": [
+          { "key": "showBoy", "label": "Мальчик со змеем", "options": ["Скрыть", "Показать"], "default": 1 },
+          { "key": "showCat", "label": "Чёрный котёнок", "options": ["Скрыть", "Показать"], "default": 1 }
+        ]}
+      ]
+    },
+    {
+      "id": "beach",
+      "tab": "default",
+      "adaptive": false,
+      "name": "Пляж",
+      "desc": "Береговая линия плавно огибает ваши файлы, а бирюзовые волны и кружевная пена накатывают на тёплый песок",
+      "page": "flat.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/beach.webp) center / cover no-repeat, linear-gradient(160deg, #f6ecdf 0%, #57cfd0 55%, #0a86b0 100%)",
+      "groups": [
+        { "name": "Береговая линия", "params": [
+          { "key": "sigma", "label": "Расстояние от значков", "hint": "Расстояние от значков до берега", "min": 40, "max": 200, "step": 1, "default": 85, "unit": "px" },
+          { "key": "warp", "label": "Извилистость берега", "hint": "Насколько извивается береговая линия", "min": 0, "max": 80, "step": 1, "default": 34 }
+        ]},
+        { "name": "Вода", "params": [
+          { "key": "shoal", "label": "Прозрачное мелководье", "min": 0, "max": 300, "step": 1, "default": 110, "unit": "px" },
+          { "key": "shallow", "label": "Прибрежная вода", "min": 120, "max": 700, "step": 1, "default": 260, "unit": "px" }
+        ]},
+        { "name": "Элементы", "params": [
+          { "key": "palms", "label": "Кокосовые пальмы", "min": 0, "max": 10, "step": 1, "default": 4 },
+          { "key": "kayaks", "label": "Каяки", "min": 0, "max": 4, "step": 1, "default": 2 },
+          { "key": "birds", "label": "Морские птицы", "min": 0, "max": 8, "step": 1, "default": 3 }
+        ]}
+      ]
+    },
+    {
+      "id": "beach-turquoise",
+      "tab": "default",
+      "adaptive": true,
+      "name": "Мальдивы",
+      "desc": "Изумрудно-бирюзовая лагуна WebGL2, светлый коралловый песок с пальмами, тёмные рифы, стайки рыбок и черепахи",
+      "page": "scenes/maldives.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/maldives.webp) center / cover no-repeat, linear-gradient(160deg, #fcf3e1 0%, #26dad1 60%, #19b3b5 100%)",
+      "groups": [
+        { "name": "Береговая линия", "params": [
+          { "key": "sigma", "label": "Расстояние от значков", "min": 45, "max": 180, "step": 1, "default": 85, "unit": "px" },
+          { "key": "warp", "label": "Извилистость лагуны", "min": 0, "max": 75, "step": 1, "default": 34 }
+        ]},
+        { "name": "Лагуна и рифы", "params": [
+          { "key": "shoal", "label": "Прозрачное мелководье", "min": 20, "max": 260, "step": 2, "default": 120, "unit": "px" },
+          { "key": "shallow", "label": "Глубина рифа", "min": 120, "max": 560, "step": 5, "default": 280, "unit": "px" }
+        ]},
+        { "name": "Обитатели и пальмы", "params": [
+          { "key": "palms", "label": "Кокосовые пальмы", "min": 0, "max": 10, "step": 1, "default": 5 },
+          { "key": "fishSchools", "label": "Стайки рыбок", "hint": "В игровом режиме подплывают к клику по воде", "min": 0, "max": 8, "step": 1, "default": 4 },
+          { "key": "turtles", "label": "Морские черепахи", "min": 0, "max": 5, "step": 1, "default": 2 },
+          { "key": "kayaks", "label": "Каяки", "min": 0, "max": 4, "step": 1, "default": 2 },
+          { "key": "birds", "label": "Морские птицы", "min": 0, "max": 8, "step": 1, "default": 3 }
+        ]}
+      ]
+    },
+    {
+      "id": "lake",
+      "tab": "default",
+      "adaptive": true,
+      "name": "Озеро",
+      "desc": "Акварельная трава и рельефный берег окружают прозрачное озеро с гранёной галькой и отражениями пушистых облаков",
+      "page": "scenes/lake.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/lake.webp) center / cover no-repeat, linear-gradient(110deg, #abc475 0%, #0bb8bb 55%, #12948e 100%)",
+      "groups": [
+        { "name": "Берег", "params": [
+          { "key": "sigma", "label": "Травяной берег", "min": 44, "max": 180, "step": 2, "default": 82, "unit": "px" },
+          { "key": "warp", "label": "Извилистость берега", "min": 0, "max": 75, "step": 1, "default": 30 }
+        ]},
+        { "name": "Вода и отражения", "params": [
+          { "key": "shoal", "label": "Прозрачное мелководье", "hint": "Как далеко от берега видна подводная галька", "min": 20, "max": 260, "step": 2, "default": 115, "unit": "px" },
+          { "key": "depth", "label": "Глубина озера", "min": 120, "max": 520, "step": 5, "default": 260, "unit": "px" },
+          { "key": "flow", "label": "Движение воды и облаков", "min": 0, "max": 2.5, "step": 0.05, "default": 1.0, "format": "times" },
+          { "key": "clouds", "label": "Отражения облаков", "min": 0, "max": 10, "step": 1, "default": 4 }
+        ]}
+      ]
+    },
+    {
+      "id": "sky",
+      "tab": "default",
+      "adaptive": true,
+      "name": "Небо",
+      "desc": "Объёмные пушистые облака с солнечным кантом вокруг значков — днём с самолётиком, на закате или под звёздным небом",
+      "page": "scenes/sky.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/sky.webp) center / cover no-repeat, linear-gradient(180deg, #3385cc 0%, #80bfe6 100%)",
+      "groups": [
+        { "name": "Время суток", "params": [
+          { "key": "time", "label": "Режим неба", "hint": "Автоматически следует за часами ПК", "options": ["Авто", "День", "Закат", "Ночь"], "default": 0 }
+        ]},
+        { "name": "Облака", "params": [
+          { "key": "sigma", "label": "Размер облаков у значков", "min": 44, "max": 160, "step": 2, "default": 76, "unit": "px" },
+          { "key": "cover", "label": "Облака в небе", "min": 0, "max": 1, "step": 0.02, "default": 0.35, "format": "percent" },
+          { "key": "flow", "label": "Скорость ветра", "min": 0, "max": 2.5, "step": 0.05, "default": 1.0, "format": "times" }
+        ]},
+        { "name": "Детали", "params": [
+          { "key": "birds", "label": "Птицы", "min": 0, "max": 10, "step": 1, "default": 4 },
+          { "key": "plane", "label": "Самолётик со следом", "options": ["Никогда", "Иногда", "Часто"], "default": 1 },
+          { "key": "moon", "label": "Луна ночью", "options": ["Выкл", "Вкл"], "default": 1 },
+          { "key": "stars", "label": "Размер и блеск звёзд", "min": 0.4, "max": 1.8, "step": 0.1, "default": 1.0, "format": "times" }
+        ]}
+      ]
+    },
+    {
+      "id": "ocean",
+      "tab": "default",
+      "adaptive": true,
+      "name": "Океан",
+      "desc": "Вид сверху на глубокий синий океан: значки в объёмных облаках с тенями на воде, парусники и яхты с пенным следом",
+      "page": "scenes/ocean.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/ocean.webp) center / cover no-repeat, linear-gradient(160deg, #2a72d4 0%, #3a86e0 100%)",
+      "groups": [
+        { "name": "Облака", "params": [
+          { "key": "sigma", "label": "Размер облаков у значков", "min": 44, "max": 160, "step": 2, "default": 76, "unit": "px" },
+          { "key": "cover", "label": "Облака над морем", "min": 0, "max": 1, "step": 0.02, "default": 0.3, "format": "percent" },
+          { "key": "flow", "label": "Скорость движения", "min": 0, "max": 2.5, "step": 0.05, "default": 1.0, "format": "times" }
+        ]},
+        { "name": "Флот и птицы", "params": [
+          { "key": "boats", "label": "Парусники", "min": 0, "max": 8, "step": 1, "default": 3 },
+          { "key": "yachts", "label": "Яхты", "min": 0, "max": 6, "step": 1, "default": 2 },
+          { "key": "birds", "label": "Морские чайки", "min": 0, "max": 10, "step": 1, "default": 4 }
+        ]}
+      ]
+    },
+    {
+      "id": "gh-fluid",
+      "tab": "extra",
+      "adaptive": true,
+      "name": "Живой флюид · WebGL",
+      "desc": "Знаменитая физическая симуляция цветного дыма и жидкости на видеокарте (GitHub: PavelDoGreat) с реакцией на мышь и значки",
+      "page": "scenes/github/webgl-fluid.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/gh-fluid.webp) center / cover no-repeat, linear-gradient(145deg, #05070e 0%, #0f172a 100%)",
+      "groups": [
+        { "name": "Физика флюида", "params": [
+          { "key": "bgTone", "label": "Оттенок глубины", "options": ["Космос", "Океан", "Аметист", "Изумруд"], "default": 0 },
+          { "key": "curl", "label": "Закрученность вихрей", "min": 5, "max": 48, "step": 1, "default": 28 },
+          { "key": "dissipation", "label": "Скорость рассеивания", "min": 0.3, "max": 3.0, "step": 0.05, "default": 1.15 },
+          { "key": "radius", "label": "Ширина всплеска", "min": 0.08, "max": 0.55, "step": 0.02, "default": 0.24 },
+          { "key": "bloom", "label": "Свечение (Bloom)", "min": 0.1, "max": 1.6, "step": 0.05, "default": 0.75, "format": "percent" },
+          { "key": "autoFlow", "label": "Авто-импульсы у значков", "options": ["Выкл", "Вкл"], "default": 1 }
+        ]},
+        { "name": "Значки рабочего стола", "params": [
+          { "key": "capsuleStyle", "label": "Подложка ярлыков", "options": ["Матовое стекло", "Мягкий ореол", "Без подложки"], "default": 2 }
+        ]}
+      ]
+    },
+    {
+      "id": "gh-clouds",
+      "tab": "extra",
+      "adaptive": true,
+      "name": "Объёмные 3D-облака",
+      "desc": "Реалистичные трёхмерные облака с солнечными лучами и параллаксом от курсора (GitHub: Vanta + Three.js)",
+      "page": "scenes/github/vanta-clouds.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/gh-clouds.webp) center / cover no-repeat, linear-gradient(180deg, #4b94cf 0%, #dce8f5 100%)",
+      "groups": [
+        { "name": "Атмосфера 3D", "params": [
+          { "key": "mood", "label": "Освещение неба", "options": ["Солнечный день", "Алый закат", "Лунная полночь"], "default": 0 },
+          { "key": "speed", "label": "Скорость облаков", "min": 0.2, "max": 2.5, "step": 0.1, "default": 1.0, "format": "times" },
+          { "key": "capsuleStyle", "label": "Подложка ярлыков", "options": ["Матовое стекло", "Мягкий ореол", "Без подложки"], "default": 2 }
+        ]}
+      ]
+    },
+    {
+      "id": "gh-waves",
+      "tab": "extra",
+      "adaptive": true,
+      "name": "Океанские 3D-волны",
+      "desc": "Трёхмерная глянцевая поверхность воды с живыми бликами света и реакцией на движение мыши (GitHub: Vanta + Three.js)",
+      "page": "scenes/github/vanta-waves.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/gh-waves.webp) center / cover no-repeat, linear-gradient(150deg, #0e6ba8 0%, #05263b 100%)",
+      "groups": [
+        { "name": "Поверхность воды", "params": [
+          { "key": "palette", "label": "Цвет воды", "options": ["Лазурный океан", "Северный фьорд", "Ночной сапфир", "Графитовый шторм"], "default": 0 },
+          { "key": "waveHeight", "label": "Высота волн", "min": 6, "max": 32, "step": 1, "default": 16 },
+          { "key": "waveSpeed", "label": "Скорость волн", "min": 0.2, "max": 2.0, "step": 0.05, "default": 0.85, "format": "times" },
+          { "key": "shininess", "label": "Блеск бликов", "min": 10, "max": 90, "step": 2, "default": 42 },
+          { "key": "capsuleStyle", "label": "Подложка ярлыков", "options": ["Матовое стекло", "Мягкий ореол", "Без подложки"], "default": 2 }
+        ]}
+      ]
+    },
+    {
+      "id": "gh-birds",
+      "tab": "extra",
+      "adaptive": true,
+      "name": "3D-стая птиц",
+      "desc": "Живая трёхмерная стая птиц парит в глубине экрана и плавно разлетается от курсора мыши (GitHub: Vanta + Three.js)",
+      "page": "scenes/github/vanta-birds.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/gh-birds.webp) center / cover no-repeat, linear-gradient(155deg, #0b132b 0%, #1c2541 100%)",
+      "groups": [
+        { "name": "Стая и палитра", "params": [
+          { "key": "palette", "label": "Оформление", "options": ["Ночной неон", "Светлый холст", "Изумрудный лес"], "default": 0 },
+          { "key": "quantity", "label": "Размер стаи", "min": 2, "max": 5, "step": 1, "default": 4 },
+          { "key": "birdSize", "label": "Размах крыльев", "min": 0.8, "max": 2.4, "step": 0.05, "default": 1.65, "format": "times" },
+          { "key": "speedLimit", "label": "Скорость полёта", "min": 2, "max": 8, "step": 1, "default": 5 },
+          { "key": "capsuleStyle", "label": "Подложка ярлыков", "options": ["Матовое стекло", "Мягкий ореол", "Без подложки"], "default": 2 }
+        ]}
+      ]
+    },
+    {
+      "id": "gh-fog",
+      "tab": "extra",
+      "adaptive": true,
+      "name": "Шёлковый туман",
+      "desc": "Мягкие переливающиеся слои атмосферного шейдерного тумана (GitHub: Vanta + Three.js)",
+      "page": "scenes/github/vanta-fog.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/gh-fog.webp) center / cover no-repeat, linear-gradient(145deg, #090d1e 0%, #1e1b4b 100%)",
+      "groups": [
+        { "name": "Слои тумана", "params": [
+          { "key": "palette", "label": "Цветовая гамма", "options": ["Северный индиго", "Тёплый закат", "Изумрудная дымка"], "default": 0 },
+          { "key": "speed", "label": "Скорость течения", "min": 0.2, "max": 3.0, "step": 0.1, "default": 1.2, "format": "times" },
+          { "key": "blurFactor", "label": "Мягкость дымки", "min": 0.3, "max": 0.9, "step": 0.05, "default": 0.62, "format": "percent" },
+          { "key": "capsuleStyle", "label": "Подложка ярлыков", "options": ["Матовое стекло", "Мягкий ореол", "Без подложки"], "default": 2 }
+        ]}
+      ]
+    },
+    {
+      "id": "gh-halo",
+      "tab": "extra",
+      "adaptive": true,
+      "name": "Космическое гало",
+      "desc": "Пульсирующий энергетический ореол и плазменные волны в глубоком космосе (GitHub: Vanta + Three.js)",
+      "page": "scenes/github/vanta-halo.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/gh-halo.webp) center / cover no-repeat, linear-gradient(145deg, #0b1026 0%, #1e1b4b 100%)",
+      "groups": [
+        { "name": "Параметры ореола", "params": [
+          { "key": "palette", "label": "Оттенок плазмы", "options": ["Сапфир", "Пурпурная туманность", "Бирюзовый пульсар"], "default": 0 },
+          { "key": "size", "label": "Масштаб кольца", "min": 0.6, "max": 2.2, "step": 0.1, "default": 1.2, "format": "times" },
+          { "key": "amplitudeFactor", "label": "Амплитуда волн", "min": 0.3, "max": 2.5, "step": 0.1, "default": 1.1, "format": "times" },
+          { "key": "capsuleStyle", "label": "Подложка ярлыков", "options": ["Матовое стекло", "Мягкий ореол", "Без подложки"], "default": 2 }
+        ]}
+      ]
+    },
+    {
+      "id": "gh-net",
+      "tab": "extra",
+      "adaptive": true,
+      "name": "Созвездия 3D",
+      "desc": "Интерактивная трёхмерная сеть светящихся узлов и нитей с параллаксом от мыши (GitHub: Vanta + Three.js)",
+      "page": "scenes/github/vanta-net.html",
+      "status": "ready",
+      "product": "free",
+      "thumb": "url(thumbs/gh-net.webp) center / cover no-repeat, linear-gradient(150deg, #0a0f1f 0%, #111c38 100%)",
+      "groups": [
+        { "name": "Сеть и узлы", "params": [
+          { "key": "palette", "label": "Цвет нитей", "options": ["Голубой лазер", "Рубиновый импульс", "Мятная матрица"], "default": 0 },
+          { "key": "points", "label": "Плотность узлов", "min": 6, "max": 18, "step": 1, "default": 11 },
+          { "key": "maxDistance", "label": "Дальность связей", "min": 14, "max": 28, "step": 1, "default": 21 },
+          { "key": "capsuleStyle", "label": "Подложка ярлыков", "options": ["Матовое стекло", "Мягкий ореол", "Без подложки"], "default": 2 }
+        ]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LexDesk · Океанские 3D-волны (Vanta)</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a3b5c}
+  #vantaHost{position:fixed;inset:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}
+  #art{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<div id="vantaHost"></div>
+<canvas id="art"></canvas>
+<script src="../../vendor/vanta/three.min.js"></script>
+<script src="../../vendor/vanta/vanta.waves.min.js"></script>
+<script src="github-bridge.js"></script>
+<script>
+(function(){
+  const COLORS = [0x094c72, 0x0d5c63, 0x172554, 0x1e293b];
+  LexDeskGitHub.mountVanta(window.VANTA.WAVES, { palette: 0, waveHeight: 16, waveSpeed: 0.85, shininess: 42, zoom: 0.9, capsuleStyle: 2 }, P => ({
+    color: COLORS[Number(P.palette ?? 0)] || COLORS[0],
+    shininess: Number(P.shininess ?? 42),
+    waveHeight: Number(P.waveHeight ?? 16),
+    waveSpeed: Number(P.waveSpeed ?? 0.85),
+    zoom: Number(P.zoom ?? 0.9)
+  }));
+})();
+</script>
+<script src="../../share.js"></script>
+</body>
+</html>

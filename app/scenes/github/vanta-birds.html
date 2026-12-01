@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LexDesk · 3D-стая птиц (Vanta)</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0f172a}
+  #vantaHost{position:fixed;inset:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}
+  #art{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<div id="vantaHost"></div>
+<canvas id="art"></canvas>
+<script src="../../vendor/vanta/three.min.js"></script>
+<script src="../../vendor/vanta/vanta.birds.min.js"></script>
+<script src="github-bridge.js"></script>
+<script>
+(function(){
+  const THEMES = [
+    { backgroundColor: 0x0f1b36, color1: 0xff6b6b, color2: 0x38bdf8 },
+    { backgroundColor: 0xf4f1ea, color1: 0xd94f45, color2: 0x246a73 },
+    { backgroundColor: 0x122620, color1: 0xf4b942, color2: 0x6bd425 }
+  ];
+  LexDeskGitHub.mountVanta(window.VANTA.BIRDS, { palette: 0, quantity: 4, birdSize: 1.65, speedLimit: 5, capsuleStyle: 2 }, P => {
+    const th = THEMES[Number(P.palette ?? 0)] || THEMES[0];
+    return Object.assign({}, th, {
+      quantity: Number(P.quantity ?? 4),
+      birdSize: Number(P.birdSize ?? 1.65),
+      speedLimit: Number(P.speedLimit ?? 5),
+      separation: 32, alignment: 26, cohesion: 22
+    });
+  });
+})();
+</script>
+<script src="../../share.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LexDesk · Созвездия 3D (Vanta)</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a0f1f}
+  #vantaHost{position:fixed;inset:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}
+  #art{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<div id="vantaHost"></div>
+<canvas id="art"></canvas>
+<script src="../../vendor/vanta/three.min.js"></script>
+<script src="../../vendor/vanta/vanta.net.min.js"></script>
+<script src="github-bridge.js"></script>
+<script>
+(function(){
+  const PAL = [
+    { backgroundColor: 0x0a0f1f, color: 0x38bdf8 },
+    { backgroundColor: 0x160d24, color: 0xf43f5e },
+    { backgroundColor: 0x071917, color: 0x34d399 }
+  ];
+  LexDeskGitHub.mountVanta(window.VANTA.NET, { palette: 0, points: 11, maxDistance: 21, spacing: 16, capsuleStyle: 2 }, P => {
+    const c = PAL[Number(P.palette ?? 0)] || PAL[0];
+    return Object.assign({}, c, { points: Number(P.points ?? 11), maxDistance: Number(P.maxDistance ?? 21), spacing: Number(P.spacing ?? 16) });
+  });
+})();
+</script>
+<script src="../../share.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LexDesk · Моя тема</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0f172a}
+  #bgVideo{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;display:none;pointer-events:none}
+  #art{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<video id="bgVideo" crossorigin="anonymous" muted loop playsinline autoplay></video>
+<canvas id="art"></canvas>
+<script src="scene-engine.js"></script>
+<script src="custom-scene.js"></script>
+<script src="../share.js"></script>
+</body>
+</html>

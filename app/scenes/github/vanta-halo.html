@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LexDesk · Космическое гало (Vanta)</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1026}
+  #vantaHost{position:fixed;inset:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}
+  #art{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<div id="vantaHost"></div>
+<canvas id="art"></canvas>
+<script src="../../vendor/vanta/three.min.js"></script>
+<script src="../../vendor/vanta/vanta.halo.min.js"></script>
+<script src="github-bridge.js"></script>
+<script>
+(function(){
+  const PAL = [
+    { backgroundColor: 0x0b1026, baseColor: 0x2563eb },
+    { backgroundColor: 0x140b24, baseColor: 0xd946ef },
+    { backgroundColor: 0x071c1e, baseColor: 0x14b8a6 }
+  ];
+  LexDeskGitHub.mountVanta(window.VANTA.HALO, { palette: 0, size: 1.2, amplitudeFactor: 1.1, capsuleStyle: 2 }, P => {
+    const c = PAL[Number(P.palette ?? 0)] || PAL[0];
+    return Object.assign({}, c, { size: Number(P.size ?? 1.2), amplitudeFactor: Number(P.amplitudeFactor ?? 1.1) });
+  });
+})();
+</script>
+<script src="../../share.js"></script>
+</body>
+</html>

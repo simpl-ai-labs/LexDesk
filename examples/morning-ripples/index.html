@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Утренние круги</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const palettes = [
+      { bg: '#f4e7d8', ring: 'rgba(255,255,255,0.62)', glow: 'rgba(229,149,108,0.25)' },
+      { bg: '#dce7ec', ring: 'rgba(255,255,255,0.58)', glow: 'rgba(92,146,176,0.25)' },
+      { bg: '#1e2433', ring: 'rgba(182,202,255,0.28)', glow: 'rgba(130,164,255,0.26)' }
+    ];
+    const state = { radius: 68, palette: 0, adaptive: 1, paused: false };
+    let icons = [], ripples = [], pointer = { x: -999, y: -999, inside: false }, lastFrame = 0;
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.round(window.innerWidth * dpr));
+      canvas.height = Math.max(1, Math.round(window.innerHeight * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('deskland:icons', e => { icons = e.detail || []; });
+    window.addEventListener('deskland:settings', e => { Object.assign(state, e.detail || {}); });
+    window.addEventListener('deskland:pause', e => {
+      state.paused = !!(e.detail && e.detail.paused);
+      if (!state.paused) requestAnimationFrame(loop);
+    });
+    window.addEventListener('deskland:pointer', e => { pointer = e.detail || pointer; });
+    window.addEventListener('deskland:click', e => { ripples.push({ x: e.detail.x, y: e.detail.y, r: 8, a: 0.78 }); });
+    canvas.addEventListener('click', e => { ripples.push({ x: e.clientX, y: e.clientY, r: 8, a: 0.78 }); });
+
+    function loop(now) {
+      if (state.paused) return;
+      requestAnimationFrame(loop);
+      if (now - lastFrame < 33) return;
+      lastFrame = now;
+      const w = window.innerWidth, h = window.innerHeight;
+      const pal = palettes[Number(state.palette) % palettes.length] || palettes[0];
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+      if (pointer.inside) {
+        const g = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, 150);
+        g.addColorStop(0, pal.glow); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(pointer.x - 150, pointer.y - 150, 300, 300);
+      }
+      if (Number(state.adaptive) !== 0) {
+        ctx.fillStyle = pal.ring;
+        for (const ic of icons) {
+          ctx.beginPath();
+          ctx.arc(ic.x + ic.w / 2, ic.y + ic.h / 2, Number(state.radius) || 68, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 4.2; rp.a *= 0.94;
+        if (rp.a < 0.02) { ripples.splice(i, 1); continue; }
+        ctx.strokeStyle = pal.ring; ctx.globalAlpha = rp.a; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

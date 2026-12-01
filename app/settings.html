@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexDesk</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-left">
+    <div class="brand">LexDesk</div>
+    <div class="nav-pill">Темы</div>
+    <label class="switch-row gaming-wrap" title="Интерактивные клики по пустому месту рабочего стола: кормить карпов кои, пускать волны, приманивать рыбок и зажигать кометы">
+      <span>Игровой режим</span>
+      <input type="checkbox" id="gamingMode" checked>
+      <i class="switch"></i>
+    </label>
+  </div>
+  <div>
+    <button class="pill-btn" id="openCustomBtn" title="Быстро создать свою тему из фото или видео">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
+      <span>Добавить мою тему</span>
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="left-col">
+    <nav class="subtabs" id="collectionTabs">
+      <button class="subtab on" data-tab="default" type="button">Стандартные темы</button>
+      <button class="subtab" data-tab="extra" type="button">Ещё темы</button>
+      <button class="subtab" data-tab="custom" type="button">Мои темы</button>
+      <button class="subtab" data-tab="settings" type="button">Настройки</button>
+    </nav>
+
+    <div class="toolbar" id="themeToolbar">
+      <label class="switch-row" title="Случайная смена отмеченных галочкой обоев через выбранный интервал">
+        <span>Случайный режим</span>
+        <input type="checkbox" id="randomMode">
+        <i class="switch"></i>
+      </label>
+      <select class="select-pill" id="randomInterval" aria-label="Интервал смены" disabled>
+        <option value="15">Каждые 15 мин</option>
+        <option value="30">Каждые 30 мин</option>
+        <option value="60" selected>Каждый час</option>
+        <option value="180">Каждые 3 часа</option>
+        <option value="1440">Каждый день</option>
+      </select>
+      <button class="pill-btn" id="wallpaperToggle">Отключить обои</button>
+    </div>
+
+    <div class="theme-grid" id="themeGrid"></div>
+
+    <div class="settings-pane" id="settingsPane" hidden>
+      <div class="s-row">
+        <div><b>Запускать с Windows</b><p>Автоматически включать живые обои при входе в систему</p></div>
+        <label class="switch-row"><input type="checkbox" id="autostart"><i class="switch"></i></label>
+      </div>
+      <div class="s-row">
+        <div><b>Несколько экранов</b><p>Показывать адаптивные обои на всех расширенных мониторах (иначе только на основном)</p></div>
+        <label class="switch-row"><input type="checkbox" id="multiMonitor" checked><i class="switch"></i></label>
+      </div>
+      <div class="s-row">
+        <div><b>Связь между экранами</b><p>В мультимониторном режиме облака и пейзаж плавно переходят с одного экрана на соседний</p></div>
+        <label class="switch-row"><input type="checkbox" id="crossScreen" checked><i class="switch"></i></label>
+      </div>
+      <div class="s-row">
+        <div><b>Масштаб на втором экране</b><p>Уменьшите, если на внешнем мониторе элементы сцены кажутся слишком крупными</p></div>
+        <select class="select-pill" id="secondaryScale">
+          <option value="100">100% (как в системе)</option>
+          <option value="85">85%</option>
+          <option value="75">75%</option>
+        </select>
+      </div>
+      <div class="s-row">
+        <div><b>Пауза при развёрнутом окне</b><p>Останавливать анимацию, когда окно развёрнуто на весь экран или запущена игра (0% нагрузки на GPU)</p></div>
+        <label class="switch-row"><input type="checkbox" id="pauseOnMaximized" checked><i class="switch"></i></label>
+      </div>
+      <div class="s-row">
+        <div><b>Энергосбережение</b><p>Умеренно снижает частоту кадров (20 кадр/с) и ставит обои на паузу при работе в других окнах</p></div>
+        <label class="switch-row"><input type="checkbox" id="lowPowerMode"><i class="switch"></i></label>
+      </div>
+      <div class="s-row">
+        <div><b>Обходить блоки органайзеров и виджеты</b><p>Автоматически распознавать панели рабочего стола (Fences, Rainmeter, виджеты), чтобы пейзаж огибал их</p></div>
+        <label class="switch-row"><input type="checkbox" id="avoidWidgets" checked><i class="switch"></i></label>
+      </div>
+      <div class="s-row">
+        <div><b>Оформление окна</b><p>Выберите светлую, тёмную тему или системное оформление окна настроек</p></div>
+        <select class="select-pill" id="uiTheme">
+          <option value="auto">Как в системе</option>
+          <option value="light">Светлое</option>
+          <option value="dark">Тёмное</option>
+        </select>
+      </div>
+      <div class="s-row">
+        <div><b>Хранилище данных</b><p id="dataDirLabel">Все настройки, кэш и сохранённые темы хранятся рядом с программой</p></div>
+        <button class="pill-btn" id="openDataFolderBtn">Открыть папку</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div>
+      <div class="preview-head">
+        <h2 id="themeName">Пляж</h2>
+        <label class="switch-row" id="adaptiveRow">
+          <span style="font-size:12px;color:var(--muted)">Адаптивно</span>
+          <input type="checkbox" id="adaptiveToggle" checked>
+          <i class="switch"></i>
+        </label>
+      </div>
+      <div class="stage" id="stage">
+        <div class="preview-box" id="previewBox">
+          <iframe id="previewFrame" title="Предпросмотр" tabindex="-1"></iframe>
+        </div>
+      </div>
+      <p class="preview-foot"><span class="live-dot"></span><span id="previewFoot">Предпросмотр</span></p>
+      <div class="preview-actions">
+        <button class="act-btn" id="reseedBtn" title="Создать новый вариант пейзажа этой темы">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75"/><path d="M13.4 2.6v3.2h-3.2"/></svg>
+          <span>Обновить</span>
+        </button>
+        <button class="act-btn primary" id="shareImgBtn" title="Сохранить картинку рабочего стола со скрытием имён файлов">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><circle cx="6" cy="6.5" r="1.2"/><path d="m2.5 11.5 3.5-3 2.5 2 2-1.5 3 2.5"/></svg>
+          <span id="shareImgText">Поделиться картинкой</span>
+        </button>
+        <button class="act-btn" id="shareVidBtn" title="Записать видео рабочего стола со скрытием имён файлов">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.8" y="3.5" width="9" height="9" rx="1.5"/><path d="m10.8 6.6 3.4-2v6.8l-3.4-2"/></svg>
+          <span id="shareVidText">Поделиться видео</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="controls" id="controls"></div>
+  </aside>
+</main>
+
+<footer class="bottom">
+  <div class="bottom-left">
+    <span id="savedStatus">Изменения сохраняются автоматически и сразу применяются к рабочему столу</span>
+    <span class="ver-chip">LexDesk v1.0.0 · все темы без блокировок</span>
+  </div>
+  <div class="bottom-right">
+    <button class="pill-btn" id="helpBtn" title="Справка и советы">?</button>
+    <button class="pill-btn" id="folderFooterBtn">Папка моих тем</button>
+  </div>
+</footer>
+
+<!-- Модальное окно конструктора «Новая тема» -->
+<div class="modal" id="builderModal" hidden>
+  <div class="modal-box">
+    <h3>Создать мою тему</h3>
+    <p class="sub">Загрузите любое своё фото или видео (или выберите готовый градиент), а значки рабочего стола получат живые адаптивные островки и частицы.</p>
+    <div class="field">
+      <label>Название темы</label>
+      <input type="text" id="bTitle" value="Моя живая тема" maxlength="40">
+    </div>
+    <div class="field">
+      <label>Фоновое фото или видео (.png, .jpg, .webp, .mp4, .webm — необязательно)</label>
+      <div class="file-pick-row">
+        <button class="pill-btn" id="bPickMediaBtn" type="button">Выбрать файл…</button>
+        <span id="bMediaLabel">Без файла (используется градиент ниже)</span>
+      </div>
+    </div>
+    <div class="field">
+      <label>Базовый фон (если файл не выбран)</label>
+      <select id="bBgPreset">
+        <option value="ocean">Глубокий океан</option>
+        <option value="sunset">Тёплый закат</option>
+        <option value="aurora">Северное сияние</option>
+        <option value="forest">Изумрудный лес</option>
+        <option value="warm">Светлый пергамент</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Стиль обтекания вокруг значков</label>
+      <select id="bIslandStyle">
+        <option value="0">Жидкое стекло (полупрозрачные капсулы)</option>
+        <option value="1">Песчаный берег и лагуна</option>
+        <option value="2">Пушистые белые облака</option>
+        <option value="3">Мягкое затемнение под названиями</option>
+        <option value="4">Киберпанк / неоновая рамка</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Живые частицы и погода</label>
+      <select id="bParticles">
+        <option value="0">Тёплые светлячки</option>
+        <option value="1">Мягкий снегопад</option>
+        <option value="2">Лепестки сакуры</option>
+        <option value="3">Лёгкий дождь</option>
+        <option value="4">Мерцающая звёздная пыль</option>
+        <option value="5">Без частиц</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="pill-btn" id="bCancelBtn" type="button">Отмена</button>
+      <button class="act-btn primary" id="bCreateBtn" type="button" style="padding:8px 18px;border-radius:999px">Создать и применить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно экспорта фото/видео -->
+<div class="modal" id="shareModal" hidden>
+  <div class="modal-box">
+    <h3 id="shareModalTitle">Снимок рабочего стола готов</h3>
+    <p class="sub" id="shareModalSub">Реальные ярлыки и имена файлов автоматически заменены аккуратными макетами для защиты конфиденциальности. Скопировано в буфер обмена.</p>
+    <img id="sharePreviewImg" alt="Предпросмотр" style="width:100%;border-radius:12px;display:block">
+    <video id="sharePreviewVid" hidden autoplay loop muted playsinline controls style="width:100%;border-radius:12px;display:block"></video>
+    <p id="shareSavedPath" style="margin-top:10px;font-size:11.5px;color:var(--muted);word-break:break-all"></p>
+    <div class="modal-actions">
+      <button class="pill-btn" id="shareRevealBtn">Показать в папке</button>
+      <button class="pill-btn" id="shareOpenBtn">Открыть файл</button>
+      <button class="act-btn primary" id="shareDoneBtn" style="padding:8px 18px;border-radius:999px">Готово</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно справки -->
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-box">
+    <h3>Справка LexDesk</h3>
+    <p class="sub">Адаптивные живые обои вокруг ваших значков Windows</p>
+    <p style="font-size:12.5px;line-height:1.6;color:var(--text)">
+      • <b>Адаптация в реальном времени:</b> перетащите любой ярлык на рабочем столе — берега, поляны, облака или стеклянные капсулы плавно изменят форму.<br>
+      • <b>Игровой режим:</b> кликайте по пустому месту рабочего стола, чтобы пускать круги по воде, кормить карпов кои, приманивать стайки рыбок или запускать кометы.<br>
+      • <b>Мои темы:</b> создавайте свои темы из любых фото/видео в 2 клика или импортируйте HTML/ZIP пакеты в формате <code>deskland.json</code>.<br>
+      • <b>Портативность:</b> все настройки, кэш и сохранённые снимки хранятся рядом с программой (<code>data\</code> и <code>exports\</code>).
+    </p>
+    <div class="modal-actions">
+      <button class="act-btn primary" id="helpCloseBtn" style="padding:8px 18px;border-radius:999px">Понятно</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="settings-modals.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

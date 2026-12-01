@@ -1,0 +1,12 @@
+Copyright (C) 2026 Deskland authors.
+Modified and extended in 2026 (2026-12-01) for LexDesk — multi-monitor host, custom WebGL2 scenes, and MIT 3D integrations, licensed under GNU GPL v3.0.
+
+Upstream: https://github.com/BLEZZ0102/Deskland
+
+LexDesk — независимый открытый проект (GPL-3.0), основанный на открытой версии Deskland Preview (https://github.com/BLEZZ0102/Deskland).
+Название и логотип Deskland принадлежат их авторам; LexDesk не является официальной сборкой и не связан с проектом Deskland.
+
+LexDesk is an independent open-source project (GPL-3.0) based on the open-source Deskland Preview (https://github.com/BLEZZ0102/Deskland).
+The Deskland name and logo belong to their respective authors; LexDesk is not an official distribution and is not affiliated with or endorsed by Deskland.
+
+Third-party dependencies retain their own licenses. See LICENSE and THIRD_PARTY_LICENSES.md.

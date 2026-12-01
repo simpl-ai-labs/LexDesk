@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LexDesk · Шёлковый туман (Vanta)</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#1e1b4b}
+  #vantaHost{position:fixed;inset:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}
+  #art{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<div id="vantaHost"></div>
+<canvas id="art"></canvas>
+<script src="../../vendor/vanta/three.min.js"></script>
+<script src="../../vendor/vanta/vanta.fog.min.js"></script>
+<script src="github-bridge.js"></script>
+<script>
+(function(){
+  const PAL = [
+    { highlightColor: 0x38bdf8, midtoneColor: 0x6366f1, lowlightColor: 0x1e1b4b, baseColor: 0x090d1e },
+    { highlightColor: 0xffb347, midtoneColor: 0xff5e62, lowlightColor: 0x42184c, baseColor: 0x170b24 },
+    { highlightColor: 0x34d399, midtoneColor: 0x0d9488, lowlightColor: 0x064e3b, baseColor: 0x041f1e }
+  ];
+  LexDeskGitHub.mountVanta(window.VANTA.FOG, { palette: 0, speed: 1.2, zoom: 1.0, blurFactor: 0.62, capsuleStyle: 2 }, P => {
+    const c = PAL[Number(P.palette ?? 0)] || PAL[0];
+    return Object.assign({}, c, { speed: Number(P.speed ?? 1.2), zoom: Number(P.zoom ?? 1.0), blurFactor: Number(P.blurFactor ?? 0.62) });
+  });
+})();
+</script>
+<script src="../../share.js"></script>
+</body>
+</html>

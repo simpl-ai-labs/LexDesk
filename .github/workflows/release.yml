@@ -1,0 +1,122 @@
+name: Release LexDesk Portable
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (for manual run)'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build LexDesk host (x64)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:TEMP = Join-Path $env:RUNNER_TEMP 'ld-tmp'
+          $env:TMP = $env:TEMP
+          New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+          powershell -ExecutionPolicy Bypass -File "host\build.ps1"
+
+      - name: Package Portable ZIP and SHA256
+        id: pkg
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } elseif ($env:INPUT_TAG) { $env:INPUT_TAG } else { 'v1.0.0' }
+          $stageRoot = Join-Path $env:RUNNER_TEMP 'stage'
+          $stage = Join-Path $stageRoot 'LexDesk'
+          $outDir = Join-Path $env:RUNNER_TEMP 'out'
+          New-Item -ItemType Directory -Force $stage, $outDir | Out-Null
+
+          $binFiles = @(
+            'LexDesk.exe',
+            'LexDesk.exe.config',
+            'LexDesk.ico',
+            'Microsoft.Web.WebView2.Core.dll',
+            'Microsoft.Web.WebView2.WinForms.dll',
+            'WebView2Loader.dll'
+          )
+          foreach ($f in $binFiles) {
+            Copy-Item -LiteralPath (Join-Path 'host\bin' $f) -Destination $stage -Force
+          }
+
+          Copy-Item -LiteralPath 'app' -Destination (Join-Path $stage 'app') -Recurse -Force
+          foreach ($doc in @('README.md', 'LICENSE', 'NOTICE', 'THIRD_PARTY_LICENSES.md', 'THIRD_PARTY_NOTICES.md')) {
+            if (Test-Path -LiteralPath $doc) {
+              Copy-Item -LiteralPath $doc -Destination $stage -Force
+            }
+          }
+
+          $zipName = "LexDesk-Portable-$tag.zip"
+          $zipPath = Join-Path $outDir $zipName
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          [IO.Compression.ZipFile]::CreateFromDirectory($stage, $zipPath, [IO.Compression.CompressionLevel]::Optimal, $true)
+
+          $hash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+          $shaPath = Join-Path $outDir 'LexDesk-Portable.sha256.txt'
+          [IO.File]::WriteAllText($shaPath, "$hash  $zipName`r`n", (New-Object Text.UTF8Encoding($false)))
+
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "zip_path=$zipPath" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "sha_path=$shaPath" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          "sha256=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REL_TAG: ${{ steps.pkg.outputs.tag }}
+          ZIP_PATH: ${{ steps.pkg.outputs.zip_path }}
+          SHA_PATH: ${{ steps.pkg.outputs.sha_path }}
+          SHA256: ${{ steps.pkg.outputs.sha256 }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:REL_TAG
+          $zip = $env:ZIP_PATH
+          $sha = $env:SHA_PATH
+          $hash = $env:SHA256
+
+          $notes = @"
+          ## LexDesk $tag (Portable, Windows 10/11 x64)
+
+          - **Установка не требуется:** распакуйте ``LexDesk-Portable-$tag.zip`` в любую папку и запустите ``LexDesk\LexDesk.exe``.
+          - **Собрано автоматически на серверах GitHub Actions** напрямую из открытого исходного кода (GNU GPL v3.0).
+          - **SHA-256:** ``$hash``
+          "@
+
+          $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          [IO.File]::WriteAllText($notesFile, $notes, (New-Object Text.UTF8Encoding($false)))
+
+          $exists = $false
+          try {
+            gh release view $tag 1>$null 2>$null
+            if ($LASTEXITCODE -eq 0) { $exists = $true }
+          } catch { $exists = $false }
+
+          if ($exists) {
+            gh release upload $tag "$zip" "$sha" --clobber
+            if ($LASTEXITCODE -ne 0) { throw "gh release upload failed with exit code $LASTEXITCODE" }
+            gh release edit $tag --draft=false --notes-file "$notesFile" --latest
+            if ($LASTEXITCODE -ne 0) { throw "gh release edit failed with exit code $LASTEXITCODE" }
+          } else {
+            gh release create $tag "$zip" "$sha" `
+              --title "LexDesk $tag (Portable)" `
+              --notes-file "$notesFile" `
+              --latest
+            if ($LASTEXITCODE -ne 0) { throw "gh release create failed with exit code $LASTEXITCODE" }
+          }

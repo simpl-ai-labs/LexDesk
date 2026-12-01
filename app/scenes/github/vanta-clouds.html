@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>LexDesk · Объёмные 3D-облака (Vanta)</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#3b82c4}
+  #vantaHost{position:fixed;inset:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}
+  #art{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+</style>
+</head>
+<body>
+<div id="vantaHost"></div>
+<canvas id="art"></canvas>
+<script src="../../vendor/vanta/three.min.js"></script>
+<script src="../../vendor/vanta/vanta.clouds.min.js"></script>
+<script src="github-bridge.js"></script>
+<script>
+(function(){
+  const MOODS = [
+    { skyColor: 0x56a3d9, cloudColor: 0xc5d8ee, cloudShadowColor: 0x1d4268, sunColor: 0xffa630, sunGlareColor: 0xff6b35, sunlightColor: 0xff9f38 },
+    { skyColor: 0x2b235a, cloudColor: 0xd999b9, cloudShadowColor: 0x241748, sunColor: 0xff6b4a, sunGlareColor: 0xff4769, sunlightColor: 0xff8a5b },
+    { skyColor: 0x0c182e, cloudColor: 0x4b6385, cloudShadowColor: 0x091020, sunColor: 0x7cb8ff, sunGlareColor: 0x3b6cb7, sunlightColor: 0x6ea8f0 }
+  ];
+  LexDeskGitHub.mountVanta(window.VANTA.CLOUDS, { mood: 0, speed: 1.0, capsuleStyle: 2 }, P => {
+    const m = MOODS[Number(P.mood ?? 0)] || MOODS[0];
+    return Object.assign({}, m, { speed: Number(P.speed ?? 1.0) });
+  });
+})();
+</script>
+<script src="../../share.js"></script>
+</body>
+</html>
